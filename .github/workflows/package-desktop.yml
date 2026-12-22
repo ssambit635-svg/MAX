@@ -20,10 +20,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: macOS
-            os: macos-latest
-            command: npx electron-builder --mac --publish never
-            artifact: MAX-macos
+          - name: macOS (Intel x64)
+            # macos-latest currently targets Apple Silicon runners, which are
+            # capacity-constrained and may never acquire a hosted runner. Use
+            # the explicit Intel pool so the best-effort package job can start.
+            os: macos-15-intel
+            command: npx electron-builder --mac --x64 --publish never
+            artifact: MAX-macos-x64
             files: |
               app/release/*.dmg
               app/release/*.zip
